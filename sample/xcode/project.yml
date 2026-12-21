@@ -1,0 +1,80 @@
+# Gerçek oyunun yolu: Xcode projesi + yerel Swift paketi (../../ios) + Rust staticlib.
+# Üret: xcodegen generate   Derle: xcodebuild -project VerisetSampleXcode.xcodeproj -scheme VerisetSampleXcode …
+name: VerisetSampleXcode
+options:
+  deploymentTarget: { iOS: "15.0" }
+packages:
+  VerisetAds:
+    path: ../../ios
+settings:
+  base:
+    GAD_APPLICATION_ID: ca-app-pub-3940256099942544~1458002511
+targets:
+  VerisetSampleXcode:
+    type: application
+    platform: iOS
+    sources:
+      - path: ../ios/main.m
+    dependencies:
+      - package: VerisetAds
+    preBuildScripts:
+      - name: Rust staticlib
+        script: "\"$SRCROOT/build-rust.sh\""
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        RUST_CRATE: rust
+        PRODUCT_BUNDLE_IDENTIFIER: org.veriset.ads.sample
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        LIBRARY_SEARCH_PATHS: "$(inherited) $(BUILT_PRODUCTS_DIR)"
+        OTHER_LDFLAGS: "$(inherited) -ObjC -lsample_rust"
+        CLANG_ENABLE_OBJC_ARC: YES
+        GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) DEBUG=1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+  # Aynı reklam akışı gerçek bir Bevy uygulamasında: DefaultPlugins + AdsPlugin (sample/bevy).
+  VerisetBevyXcode:
+    type: application
+    platform: iOS
+    sources:
+      - path: bevy-main.m
+      - path: bevy-autoclose.m
+    dependencies:
+      - package: VerisetAds
+    preBuildScripts:
+      - name: Rust staticlib (Bevy)
+        script: "\"$SRCROOT/build-rust.sh\""
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        RUST_CRATE: bevy
+        PRODUCT_BUNDLE_IDENTIFIER: org.veriset.ads.sample
+        INFOPLIST_FILE: Info-bevy.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        LIBRARY_SEARCH_PATHS: "$(inherited) $(BUILT_PRODUCTS_DIR)"
+        OTHER_LDFLAGS: "$(inherited) -ObjC -lsample_bevy"
+        CLANG_ENABLE_OBJC_ARC: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+  # Dokunma gerektiren akışların UI testi (izin formu, ATT, ödüllü geçiş, açılış reklamı, gizlilik formu, afiş + dokunma).
+  VerisetSampleUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: VerisetSampleXcode
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.veriset.ads.sample.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: VerisetSampleXcode
+schemes:
+  VerisetSampleXcode:
+    build:
+      targets:
+        VerisetSampleXcode: all
+    test:
+      targets:
+        - VerisetSampleUITests

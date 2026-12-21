@@ -1,0 +1,16 @@
+target/
+**/target/
+ios/.build/
+ios/.swiftpm/
+sample/ios/build/
+sample/android/.gradle/
+sample/android/app/build/
+sample/android/app/src/main/jniLibs/
+sample/android/local.properties
+android/build/
+.DS_Store
+sample/xcode/build/
+sample/xcode/VerisetSampleXcode.xcodeproj/
+sample/xcode/Info.plist
+sample/xcode/Info-bevy.plist
+sample/android/build/

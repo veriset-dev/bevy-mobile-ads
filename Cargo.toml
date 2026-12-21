@@ -1,0 +1,35 @@
+[package]
+name = "bevy_mobile_ads"
+version = "0.1.0"
+edition = "2024"
+description = "Bevy Mobile Ads: Rust ve Bevy oyunlarını Google'ın resmi Mobile Ads (AdMob) ve UMP SDK'larına bağlayan Android/iOS köprüsü"
+license = "MIT OR Apache-2.0"
+authors = ["VERISET A.Ş."]
+homepage = "https://veriset.org"
+repository = "https://github.com/veriset-dev/bevy-mobile-ads"
+readme = "README.md"
+keywords = ["admob", "ads", "bevy", "android", "ios"]
+categories = ["game-development", "api-bindings"]
+publish = false
+
+[features]
+default = ["bevy"]
+# Bevy 0.20 eklentisi (AdsPlugin, AdEvent mesajı, AdsCtl). Kapatılırsa motorsuz AdsCore kalır.
+bevy = ["dep:bevy"]
+# Sunucu tarafı ödül doğrulaması (bevy_mobile_ads::ssv). Oyun istemcisinde açmayın.
+ssv = ["dep:p256", "dep:base64", "dep:serde_json"]
+
+[dependencies]
+# hatalar `log` ile yazılır: Bevy LogPlugin bunları logcat / Xcode konsoluna taşır
+log = "0.4"
+bevy = { version = "0.20", default-features = false, features = ["std"], optional = true }
+p256 = { version = "0.13", default-features = false, features = ["ecdsa", "pkcs8", "std"], optional = true }
+base64 = { version = "0.22", optional = true }
+serde_json = { version = "1", optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+ndk-context = "0.1"
+
+[dev-dependencies]
+bevy = { version = "0.20", default-features = false, features = ["std"] }

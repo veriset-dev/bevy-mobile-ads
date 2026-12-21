@@ -1,0 +1,18 @@
+# Bevy örneği: AdsPlugin'i gerçek bir Bevy uygulamasında (winit + GameActivity / UIKit) çalıştırır.
+# Android'de sample/android kabuğu aynı kütüphane adını (veriset_ads_sample) yükler: `BEVY=1 sample/android/build.sh`.
+[package]
+name = "veriset_ads_bevy_sample"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "veriset_ads_sample"
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+bevy_mobile_ads = { path = "../.." }
+bevy = { version = "0.20", default-features = false, features = ["std", "multi_threaded", "bevy_log", "bevy_window", "bevy_winit"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+bevy = { version = "0.20", default-features = false, features = ["android-game-activity"] }

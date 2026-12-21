@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>org.veriset.ads.sample</string>
+    <key>CFBundleName</key><string>Bevy Mobile Ads</string>
+    <key>CFBundleDisplayName</key><string>Bevy Mobile Ads</string>
+    <key>CFBundleExecutable</key><string>VerisetSample</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>LSRequiresIPhoneOS</key><true/>
+    <key>MinimumOSVersion</key><string>15.0</string>
+    <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+    <key>UILaunchScreen</key><dict/>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key><false/>
+        <key>UISceneConfigurations</key>
+        <dict>
+            <key>UIWindowSceneSessionRoleApplication</key>
+            <array><dict>
+                <key>UISceneConfigurationName</key><string>Default</string>
+                <key>UISceneDelegateClassName</key><string>SampleScene</string>
+            </dict></array>
+        </dict>
+    </dict>
+    <!-- AdMob UYGULAMA kimliği: Google'ın herkese açık iOS test kimliği. Eksikse SDK açılışta çöker. -->
+    <key>GADApplicationIdentifier</key><string>ca-app-pub-3940256099942544~1458002511</string>
+    <!-- Google'ın SKAdNetwork listesinin ilk öğesi; yayında tam liste: https://developers.google.com/admob/ios/quick-start -->
+    <key>SKAdNetworkItems</key>
+    <array><dict><key>SKAdNetworkIdentifier</key><string>cstr6suwn9.skadnetwork</string></dict></array>
+</dict>
+</plist>

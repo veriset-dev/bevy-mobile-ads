@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="Bevy Mobile Ads Örnek" android:theme="@style/Theme.AppCompat.NoActionBar">
+        <!-- AdMob UYGULAMA kimliği (birim kimliği değil). Varsayılan Google'ın herkese açık test kimliği; gerçeği: ANDROID_GAD_APP_ID=… ./build.sh Eksikse uygulama açılışta çöker. -->
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${gadAppId}" />
+        <activity android:name="com.google.androidgamesdk.GameActivity" android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="veriset_ads_sample" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

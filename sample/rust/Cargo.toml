@@ -1,0 +1,17 @@
+# Android örnek uygulaması: motorsuz AdsCore'u GameActivity içinde sürer ve her reklam türünü sırayla gösterir.
+[package]
+name = "veriset_ads_sample"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+bevy_mobile_ads = { path = "../..", default-features = false }
+log = "0.4"
+
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity = { version = "0.6", features = ["game-activity"] }
+android_logger = "0.15"
