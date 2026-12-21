@@ -77,7 +77,7 @@ xcodebuild … GAD_APPLICATION_ID="ca-app-pub-…~…" build
    })
    ```
 
-3. **Sahne yaşam döngüsü (iOS 27).** Bevy 0.20'nin kullandığı winit 0.30 `UIScene` kullanmaz ve iOS 27 böyle bir uygulamayı açmaz. `sample/xcode/bevy-main.m`, `Info.plist` içinde bir sahne temsilcisi bildirir ve winit'in penceresini görünür olurken o sahneye taşır (yaklaşık 35 satır). Oyununuzun Xcode projesine kopyalayın.
+3. **Sahne yaşam döngüsü (iOS 27).** Bevy 0.20'nin kullandığı winit 0.30 `UIScene` kullanmaz ve iOS 27 böyle bir uygulamayı açmaz. `sample/xcode/bevy-main.m` bir sahne temsilcisi (`BevyScene`) tanımlar ve winit'in penceresini görünür olurken o sahneye taşır (yaklaşık 35 satır). Dosyayı oyununuzun Xcode projesine kopyalayın ve `Info.plist` içindeki `UIApplicationSceneManifest` altında `UISceneDelegateClassName` değerini `BevyScene` yapın.
 
 ## Köprü nasıl çalışır
 

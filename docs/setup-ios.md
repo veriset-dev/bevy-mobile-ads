@@ -77,7 +77,7 @@ xcodebuild … GAD_APPLICATION_ID="ca-app-pub-…~…" build
    })
    ```
 
-3. **Scene lifecycle (iOS 27).** winit 0.30, which Bevy 0.20 uses, does not adopt `UIScene`, and iOS 27 refuses to launch such an app. `sample/xcode/bevy-main.m` declares a scene delegate in `Info.plist` and moves winit's window into that scene when it becomes visible (about 35 lines). Copy it into your game's Xcode project.
+3. **Scene lifecycle (iOS 27).** winit 0.30, which Bevy 0.20 uses, does not adopt `UIScene`, and iOS 27 refuses to launch such an app. `sample/xcode/bevy-main.m` defines a scene delegate, `BevyScene`, and moves winit's window into that scene when it becomes visible (about 35 lines). Copy it into your game's Xcode project and set `UISceneDelegateClassName` to `BevyScene` in the `UIApplicationSceneManifest` of your `Info.plist`.
 
 ## How the bridge works
 
