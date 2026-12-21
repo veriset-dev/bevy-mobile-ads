@@ -55,7 +55,7 @@ SDK sürümleri `android/build.gradle.kts` ve `ios/Package.swift` dosyalarında 
 
 ```toml
 [dependencies]
-bevy_mobile_ads = { git = "https://github.com/veriset-dev/bevy-mobile-ads" }
+bevy_mobile_ads = "0.1"
 ```
 
 **2. Yuvaları tanımlayın ve olayları dinleyin**

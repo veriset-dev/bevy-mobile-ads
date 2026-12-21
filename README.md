@@ -55,7 +55,7 @@ SDK versions are pinned in `android/build.gradle.kts` and `ios/Package.swift`. U
 
 ```toml
 [dependencies]
-bevy_mobile_ads = { git = "https://github.com/veriset-dev/bevy-mobile-ads" }
+bevy_mobile_ads = "0.1"
 ```
 
 **2. Define slots and listen for events**

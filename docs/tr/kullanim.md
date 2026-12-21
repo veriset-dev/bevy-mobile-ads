@@ -240,7 +240,7 @@ Bevy kullanmayan bir oyun ya da kendi döngüsü olan bir motor için çekirdek 
 
 ```toml
 [dependencies]
-bevy_mobile_ads = { git = "https://github.com/veriset-dev/bevy-mobile-ads", default-features = false }
+bevy_mobile_ads = { version = "0.1", default-features = false }
 ```
 
 ```rust

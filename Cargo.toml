@@ -2,7 +2,7 @@
 name = "bevy_mobile_ads"
 version = "0.1.0"
 edition = "2024"
-description = "Bevy Mobile Ads: Rust ve Bevy oyunlarını Google'ın resmi Mobile Ads (AdMob) ve UMP SDK'larına bağlayan Android/iOS köprüsü"
+description = "Google Mobile Ads (AdMob) and UMP consent for Bevy and Rust games on Android and iOS, through the official SDKs"
 license = "MIT OR Apache-2.0"
 authors = ["VERISET A.Ş."]
 homepage = "https://veriset.org"
@@ -10,7 +10,14 @@ repository = "https://github.com/veriset-dev/bevy-mobile-ads"
 readme = "README.md"
 keywords = ["admob", "ads", "bevy", "android", "ios"]
 categories = ["game-development", "api-bindings"]
-publish = false
+include = [
+    "/src", "/android/build.gradle.kts", "/android/consumer-rules.pro", "/android/src",
+    "/ios/Package.swift", "/ios/Package.resolved", "/ios/Sources",
+    "/docs/*.md", "/docs/tr/*.md", "/README.md", "/README.tr.md", "/LICENSE-MIT", "/LICENSE-APACHE",
+]
+
+[package.metadata.docs.rs]
+features = ["bevy", "ssv"]
 
 [features]
 default = ["bevy"]

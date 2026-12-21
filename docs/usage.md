@@ -240,7 +240,7 @@ For a game without Bevy, or an engine with its own loop, use the core directly:
 
 ```toml
 [dependencies]
-bevy_mobile_ads = { git = "https://github.com/veriset-dev/bevy-mobile-ads", default-features = false }
+bevy_mobile_ads = { version = "0.1", default-features = false }
 ```
 
 ```rust

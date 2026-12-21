@@ -41,7 +41,7 @@ Doğrulayıcı aynı paketin `ssv` özelliğindedir. Sunucu projesinde Bevy olma
 
 ```toml
 [dependencies]
-bevy_mobile_ads = { git = "https://github.com/veriset-dev/bevy-mobile-ads", default-features = false, features = ["ssv"] }
+bevy_mobile_ads = { version = "0.1", default-features = false, features = ["ssv"] }
 ```
 
 ```rust,ignore
