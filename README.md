@@ -2,6 +2,8 @@
 
 **English** · [Türkçe](README.tr.md)
 
+[![crates.io](https://img.shields.io/crates/v/bevy_mobile_ads.svg)](https://crates.io/crates/bevy_mobile_ads) [![docs.rs](https://img.shields.io/docsrs/bevy_mobile_ads)](https://docs.rs/bevy_mobile_ads) [![License](https://img.shields.io/crates/l/bevy_mobile_ads.svg)](#license)
+
 **Google Mobile Ads (AdMob) and User Messaging Platform bridge for Rust and Bevy games on Android and iOS.**
 
 Bevy Mobile Ads connects a game written in Rust directly to Google's **official** ads and consent SDKs. There is no third-party ad layer in between: Google's Java SDK runs on Android and Google's Swift package runs on iOS. The Rust side is a thin bridge plus a game-friendly state machine.
@@ -51,7 +53,13 @@ SDK versions are pinned in `android/build.gradle.kts` and `ios/Package.swift`. U
 
 ## Quick start
 
-**1. Add the crate**
+**1. Add the crate** from [crates.io](https://crates.io/crates/bevy_mobile_ads)
+
+```sh
+cargo add bevy_mobile_ads
+```
+
+or in `Cargo.toml`:
 
 ```toml
 [dependencies]

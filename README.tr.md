@@ -2,6 +2,8 @@
 
 [English](README.md) · **Türkçe**
 
+[![crates.io](https://img.shields.io/crates/v/bevy_mobile_ads.svg)](https://crates.io/crates/bevy_mobile_ads) [![docs.rs](https://img.shields.io/docsrs/bevy_mobile_ads)](https://docs.rs/bevy_mobile_ads) [![Lisans](https://img.shields.io/crates/l/bevy_mobile_ads.svg)](#lisans)
+
 **Rust ve Bevy oyunları için Google Mobile Ads (AdMob) ve User Messaging Platform köprüsü — Android ve iOS.**
 
 Bevy Mobile Ads, Rust ile yazılmış bir oyunu Google'ın **resmi** reklam ve izin SDK'larına doğrudan bağlar. Arada üçüncü taraf bir reklam katmanı yoktur: Android'de Google'ın Java SDK'sı, iOS'ta Google'ın Swift paketi çalışır; Rust tarafı yalnız ince bir köprü ve oyun dostu bir durum makinesidir.
@@ -51,7 +53,13 @@ SDK sürümleri `android/build.gradle.kts` ve `ios/Package.swift` dosyalarında 
 
 ## Hızlı başlangıç
 
-**1. Paketi ekleyin**
+**1. Paketi [crates.io](https://crates.io/crates/bevy_mobile_ads)'dan ekleyin**
+
+```sh
+cargo add bevy_mobile_ads
+```
+
+ya da `Cargo.toml` içine:
 
 ```toml
 [dependencies]
